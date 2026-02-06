@@ -18,7 +18,7 @@
     <ul id="taskList"></ul>
     <script>
         // Array to hold tasks
-        var tasks = [];
+        var tasks = false
 
         // Function to add a task to the list
         function addTask() {
@@ -89,7 +89,7 @@
                 console.log("A is greater");
             } else if (numA < numB) {
                 console.log("B is greater");
-            else { // syntax error: missing closing parenthesis
+            } else  { // syntax error: missing closing parenthesis
                 console.log("They are equal");
             }
             return numA + numB;
@@ -116,7 +116,7 @@
 
         // Type coercion example
         var strNum = "10";
-        if (strNum) { // logic error: non-empty string is truthy
+        if  (strNum) { // logic error: non-empty string is truthy
             console.log("String number is truthy");
         }
 
