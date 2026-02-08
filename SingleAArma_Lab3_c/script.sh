@@ -31,6 +31,7 @@ reverse_string() {
         rev="$rev${str:$i:1}"
     done
     echo $rev
+}
 # Missing closing brace intentionally
 
 reversed="$(reverse_string "$1")"
@@ -38,7 +39,7 @@ echo "Reversed first argument: $reversed"
 
 # Loop demonstrating logic error: condition never met
 for (( i=0; i<5; i++ )); do
-    if (( i > 10 )); then
+    if (( i < 10 )); then
         echo "This will never print"
     fi
 done
@@ -47,7 +48,7 @@ done
 counter=3
 while [ $counter -gt 0 ]; do
     echo "Counter is $counter"
-    counter=$((counter + 1)) # logic error: increment instead of decrement
+    counter=$((counter - 1)) # logic error: increment instead of decrement
     if [ $counter -gt 10 ]; then
         break
     fi
@@ -57,7 +58,7 @@ done
 compare_numbers() {
     local a=$1
     local b=$2
-    if [ $a -eq $b ]
+    if [ $a -eq $b ]; then
         echo "Numbers are equal" # missing then
     elif [ $a -gt $b ]; then
         echo "$a is greater"
@@ -90,7 +91,7 @@ done
 
 # Another for loop with syntax error
 for (( x=0; x<3; x++ )); do
-    if (( x % 2 = 0 )); then # assignment instead of comparison
+    if (( x % 2 == 0 )); then # assignment instead of comparison
         echo "$x even"
     else
         echo "$x odd"
